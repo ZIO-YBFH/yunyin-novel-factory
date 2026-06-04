@@ -1,5 +1,7 @@
 # 云音小说工厂
 
+[English README](README_EN.md)
+
 云音小说工厂是一个本地优先的中文长篇小说创作工作台。
 它把长篇网文创作中容易失控的环节做成清晰模块化流程：项目管理、API 配置、模型绑定、小说设计、设定生成、大纲蓝图、单章草稿、章节质检、正史入库、记忆账本、章节管理和本地导出。
 项目采用 Tauri + React + TypeScript + SQLite + 本地 Markdown/JSON 文件构建，V0.1 主要面向 Windows 桌面端使用。
