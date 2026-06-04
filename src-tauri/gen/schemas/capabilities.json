@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"Main window capability for the local project manager.","local":true,"windows":["main"],"permissions":["core:default"]}}

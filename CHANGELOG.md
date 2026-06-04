@@ -1,0 +1,62 @@
+# Changelog
+
+## 0.1.0
+
+- 初始化 Tauri + React + TypeScript 应用骨架。
+- 增加本地 SQLite 项目索引。
+- 增加项目创建、打开、编辑保存命令。
+- 增加低保真项目管理界面。
+- 增加 UI 交接文档。
+- 任务 1：项目骨架与本地项目管理已通过人工 GUI 验收。
+- 增加 OpenAI 兼容 API Provider 新增、编辑、保存、列表、启用/禁用和删除。
+- 增加系统 keyring API Key 存储，SQLite 只保存 `hasApiKey` 标记。
+- 增加 `GET {baseUrl}/models` 连接测试与 Provider 可用状态保存。
+- 增加低保真 API 设置区域，并更新 UI 交接文档。
+- 任务 2：API 配置与模型连接测试已通过人工 GUI 验收。
+- 增加全局默认模块级模型绑定：固定模块列表、绑定 Provider、保存、清空和持久化。
+- 增加绑定状态提示：未绑定、Provider 已禁用、Provider 已不存在。
+- 增加脱敏 `resolve_model_binding` 命令，只返回 Provider 非密钥字段。
+- 增加低保真模块模型绑定区域，并更新 UI 交接文档。
+- 任务 3：模块级模型绑定已完成代码实现，等待人工 GUI 验收。
+- 修复 API Provider 连接测试兼容性：`/models` 不可用时自动 fallback 到轻量 `/chat/completions` 探测，并增加低保真 token 消耗提示。
+- 任务 3：模块级模型绑定已通过人工 GUI 验收。
+- 任务 4：小说设计向导方案已通过，进入代码实现。
+- 增加低保真“小说设计”区域：支持在已打开项目中输入初始想法、调用 `novel_positioning` 模块绑定 Provider 生成基础设计草案。
+- 增加小说设计草案编辑与手动保存，保存后写入 `novel-design.json`。
+- 增加 `novel-bible.md` 小说设计标记区块同步更新，只替换 `YUNYIN:NOVEL_DESIGN` 标记之间的内容，保留用户手写内容。
+- 增加模型返回 JSON 轻量解析：直接 JSON、```json 代码块、第一个完整 JSON 对象。
+- 增加任务 4 后端单元测试与低保真 UI 交接说明。
+- 任务 4：小说设计向导已完成代码实现，等待人工 GUI 验收；尚未进入任务 5。
+- 任务 4：小说设计向导已通过人工 GUI 验收。
+- 当前进入任务 5 方案阶段，尚未开始实现；任务 5 将先判断“设定生成 / 项目圣经扩展”与“单章创作基础版”的优先级。
+- 任务 5：方案已通过，采用“设定生成 / 项目圣经扩展”，暂不进入单章创作基础版。
+- 增加低保真“设定生成”区域：支持读取已保存 `novel-design.json`、输入补充设定要求、调用 `setting_generation` 模块绑定 Provider 生成项目设定草案。
+- 增加项目设定草案编辑与手动保存，保存后写入 `novel-setting.json`。
+- 增加 `novel-bible.md` 设定标记区块同步更新，只替换 `YUNYIN:SETTING` 标记之间的内容，不修改 `YUNYIN:NOVEL_DESIGN` 区块，并保留用户手写内容。
+- 增加设定生成模型返回 JSON 轻量解析：直接 JSON、```json 代码块、第一个完整 JSON 对象。
+- 增加任务 5 后端单元测试与低保真 UI 交接说明。
+- 任务 5：设定生成 / 项目圣经扩展已完成代码实现，等待人工 GUI 验收；尚未进入单章创作或任务 6。
+- 修复任务 5 真实生成兼容性：增加极简聊天诊断、`outputTokenParamMode`、保守兼容模式、正式 prompt 压缩和脱敏失败诊断。
+- 任务 5：设定生成 / 项目圣经扩展已通过人工 GUI 验收，设定生成可以正常完成。
+- 增加任务 1.1 项目删除功能：支持从项目列表或项目详情删除项目，删除前确认，删除本地项目目录并清理 SQLite 项目索引。
+- 增加项目删除后端安全校验：只接受 `project_id`，从 SQLite 查询 `rootPath`，并要求项目路径位于应用数据目录的 `projects/` 下；不影响 API Provider、模型绑定、全局设置或 keyring。
+- 更新低保真项目管理 UI 与 UI 交接文档，记录删除项目为危险操作。
+- 任务 1.1：项目删除功能已通过人工 GUI 验收；确认提示、取消不删除、确认后删除列表记录与本地项目目录，并且不影响 API Provider、模型绑定、keyring 或全局设置。
+- 增加低保真“大纲生成”区域：支持读取 `project.json`、`novel-design.json`、`novel-setting.json` 和用户补充大纲要求，调用 `outline_generation` 模块绑定 Provider 生成滚动蓝图基础版。
+- 增加 `novel-outline.json` 本地保存：包含全书主线粗纲、分卷 / 阶段结构、前 30 章中纲、未来 5 章细纲、下一章方向提示、关键爽点、关键伏笔、冲突升级路径、连续性约束和后续写作蓝图摘要。
+- 增加 `novel-bible.md` 大纲标记区块同步更新，只替换 `YUNYIN:OUTLINE` 标记之间的内容，不修改 `YUNYIN:NOVEL_DESIGN`、`YUNYIN:SETTING` 或用户手写内容。
+- 增加大纲生成标准模式 / 保守兼容模式，并复用 OpenAI 兼容 `chat/completions`、输出 token 参数模式、脱敏错误诊断和轻量 JSON 解析策略。
+- 任务 6：大纲生成 / 滚动蓝图基础版已通过人工 GUI 验收；生成、编辑、保存、重启读取、未保存不落盘、无 API Key 明文均通过，且未出现正文、场景卡、质检、记忆更新、正史入库或自动续写。
+- 增加低保真“单章创作”区域：支持读取 `project.json`、`novel-design.json`、`novel-setting.json`、`novel-outline.json` 和用户章节参数，调用 `single_chapter_writing` 模块绑定 Provider 生成 Markdown 正文草稿。
+- 增加单章草稿保存：保存后写入 `drafts/chapter-0001.md` 和 `drafts/chapter-0001.json`，元信息 `status` 固定为 `draft`。
+- 增加同章节草稿覆盖确认：取消覆盖时不修改原草稿。
+- 增加单章草稿安全边界：不写入 `chapters/`，不更新 `memory/`、`novel-bible.md`，不自动推进 `project.currentChapter`。
+- 任务 7：单章创作基础版已通过人工 GUI 验收；正文草稿生成、编辑、保存、重启读取、覆盖确认、安全边界和无 API Key 明文均通过。
+- 任务 1.2：自定义本地数据存储目录已通过人工 GUI 验收；支持查看当前/默认数据目录、后端路径安全校验、复制迁移 `app.sqlite` 与 `projects/`、写入默认 AppData 下的 `bootstrap-config.json`、重启后继续使用新 activeDataRoot，且旧目录不会自动删除、API Key 不迁移不明文落盘。
+- 任务 8：章节质检基础版已通过人工 GUI 验收；支持读取已保存小说设计、设定、大纲与对应章节草稿，调用 `chapter_review` 模块绑定 Provider 生成结构化质检报告，报告可编辑并保存为 `drafts/chapter-0001.review.json`；本轮未修改草稿正文/元信息、`chapters/`、`memory/`、`novel-bible.md`、`project.json` 或 `currentChapter`，且未发现 API Key 明文。
+- 任务 9：正史入库基础版已通过人工 GUI 验收；支持读取入库预览、检查草稿正文/草稿元信息/质检报告、确认后写入 `chapters/chapter-0001.md` 与 `chapters/chapter-0001.json`，重复入库需要覆盖确认，`project.currentChapter` 只前进不回退；本轮未调用模型、未修改 `drafts/`、`memory/`、`novel-bible.md`、Provider 或模型绑定，并确认使用当前 activeDataRoot、未发现 API Key 明文。
+- 任务 10：记忆账本更新基础版已通过人工 GUI 验收；支持从 `chapters/` 正史章节生成可编辑记忆更新草案，并在用户确认保存后增量更新 `memory/global-summary.md`、`characters.json`、`timeline.json`、`foreshadows.json`、`payoff-ledger.json`、`risks.json`、`style-profile.json`。本轮确认未入库草稿不会进入 memory，未保存草案不落盘，`global-summary.md` 标记区块外用户手写内容不被覆盖，且未修改 `chapters/`、`drafts/`、`novel-bible.md`、`project.json`，未发现 API Key 明文。
+- 任务 11：章节管理 / 创作工作台整理已通过人工 GUI 验收；支持展示章节列表、`project.currentChapter`、草稿/质检/正史/记忆状态、标题、字数、更新时间、项目相对路径、下一步建议和低保真快捷入口。快捷入口只做区域跳转，不自动执行生成、质检、入库或记忆更新；元信息缺失时 warnings 清楚；本轮确认使用当前 activeDataRoot，未调用模型，未读取 keyring 或 API Key，未修改 `drafts/`、`chapters/`、`memory/`、`novel-bible.md`、Provider 或模型绑定。
+- UI v0.1 已完成桌面端回归验收并冻结当前 UI 版本；当前已完成 UI 统一改造，可作为后续任务 12 方案与实现的界面基线。
+- 任务 12：导出功能基础版已通过人工 GUI 验收；支持正史章节合集 Markdown、正史章节合集 TXT、单章 Markdown 和项目资料包 Markdown 导出，导出预览正常，无正史章节时阻止导出，正文导出只读取 `chapters/` 正史目录，不导出 `drafts/` 草稿、API Key、Provider 明文密钥、logs、prompt 或模型响应日志，且不会修改 `chapters/`、`drafts/`、`memory/`、`novel-bible.md` 或 `project.json`。
+- 增加 GitHub 开源前整理文档：MIT License、贡献指南、安全策略、V0.1 发布说明和路线图；完善 `.gitignore`，避免提交本地数据、构建产物、密钥、日志和测试导出文件。

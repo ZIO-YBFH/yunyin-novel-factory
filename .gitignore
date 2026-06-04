@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+
+# Frontend build output
+dist/
+
+# Rust / Tauri build output
+src-tauri/target/
+target/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local app data and user projects
+app.sqlite
+*.sqlite
+*.sqlite3
+*.db
+bootstrap-config.json
+projects/
+exports/
+logs/
+
+# Generated logs and temporary files
+*.log
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# Local screenshots / review artifacts
+ui-screenshots/
+screenshots/
+
+# Local planning / prompt artifacts not intended for public release
+AI_RULES.md
+*总控提示词*.md
+*需求整理*.md
+*_VibeCoding*.md
+
+# Generated release bundles
+release-artifacts/
+src-tauri/bundle/
+*.msi
+*.exe
+*.dmg
+*.app
+*.AppImage
+*.zip
